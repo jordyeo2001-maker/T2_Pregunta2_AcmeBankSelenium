@@ -10,7 +10,10 @@ import java.nio.file.Paths;
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+
 
 class AcmeBankLoginTest {
 
@@ -70,5 +73,11 @@ class AcmeBankLoginTest {
 
         String mensaje = driver.findElement(By.id("mensaje")).getText();
         assertEquals("Todos los campos son obligatorios", mensaje);
+    }
+    @AfterEach
+    void cerrarSesion() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
