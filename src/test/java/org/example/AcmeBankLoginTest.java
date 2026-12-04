@@ -10,6 +10,7 @@ import java.nio.file.Paths;
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AcmeBankLoginTest {
 
@@ -41,5 +42,15 @@ class AcmeBankLoginTest {
     void testConfiguracionYCargaDePagina() {
         boolean botonVisible = driver.findElement(By.id("loginBtn")).isDisplayed();
         assertTrue(botonVisible, "La página de login de ACME Bank debe cargar correctamente");
+    }
+
+    @Test
+    void escenario1_loginExitoso() {
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        assertEquals("Bienvenido, admin", mensaje);
     }
 }
